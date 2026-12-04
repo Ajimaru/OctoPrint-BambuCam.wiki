@@ -71,7 +71,7 @@ code.
 
 ## Live stream and light
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-BambuCam/8acfd520f1d9ac7b0e8672b1a14da009cc61e710/assets/img/live-stream.png" width="588" alt="Live camera stream with the light button">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-BambuCam/cbb567d6182c8729e9145c20e0250fa23471617b/assets/img/live-stream.png" width="588" alt="Live camera stream with the light button">
 
 The live stream appears in OctoPrint's webcam view. When the printer is off, the stream shows a
 "Printer Offline" frame and reconnects on its own once the printer is back. The **Light**
@@ -97,7 +97,7 @@ if OctoPrint restarts.
 
 ## Manage SD-card timelapses
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-BambuCam/8acfd520f1d9ac7b0e8672b1a14da009cc61e710/assets/img/timelapses.png" width="588" alt="Timelapse tab with the SD-card videos, previews and copy status">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-BambuCam/cbb567d6182c8729e9145c20e0250fa23471617b/assets/img/timelapses.png" width="588" alt="Timelapse tab with the SD-card videos, previews and copy status">
 
 P1/A1 printers record timelapses onto their (micro-)SD card. The **BambuCam
 Timelapse** tab browses and manages them over FTPS — no need to pull the card
@@ -126,7 +126,7 @@ Notes and safety:
 
 ## Render raw /ipcam footage
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-BambuCam/8acfd520f1d9ac7b0e8672b1a14da009cc61e710/assets/img/raw-files.png" width="588" alt="Raw Files tab with harvested print groups">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-BambuCam/cbb567d6182c8729e9145c20e0250fa23471617b/assets/img/raw-files.png" width="588" alt="Raw Files tab with harvested print groups">
 
 Besides the finished SD-card timelapse, the A1 mini continuously records **raw
 high-resolution MJPEG chunks** (1680×1080) into its `/ipcam` ring buffer —
