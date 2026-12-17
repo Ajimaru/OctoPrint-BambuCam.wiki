@@ -6,7 +6,7 @@ with its default.
 
 ## Connection
 
-![Connection tab of the BambuCam settings](https://raw.githubusercontent.com/Ajimaru/OctoPrint-BambuCam/a0c7b0587ea9013bdff9d4375c6358c654a0a1bb/assets/img/settings-connection.png)
+![Connection tab of the BambuCam settings](https://raw.githubusercontent.com/Ajimaru/OctoPrint-BambuCam/4e542d19fb97cbef5ceee5648cf22610d70660be/assets/img/settings-connection.png)
 
 Where the printer is: typed in by hand, or taken over from a Bambu Connector connection
 (`config_source`, `hostname`, `access_code`); **Test connection** checks it. The stream
@@ -16,7 +16,7 @@ the daemon with its frame rate and viewers and restarts it on request.
 
 ## Webcam Image
 
-![Webcam Image tab of the BambuCam settings](https://raw.githubusercontent.com/Ajimaru/OctoPrint-BambuCam/a0c7b0587ea9013bdff9d4375c6358c654a0a1bb/assets/img/settings-image.png)
+![Webcam Image tab of the BambuCam settings](https://raw.githubusercontent.com/Ajimaru/OctoPrint-BambuCam/4e542d19fb97cbef5ceee5648cf22610d70660be/assets/img/settings-image.png)
 
 Resolution override (`override_resolution`, `width`, `height`), rotation and frame pacing
 (`rotate`, `encodewait`), the debug overlays (`flashred`, `showfps`) and the automatic
@@ -24,7 +24,7 @@ printer light (`auto_led`, `auto_led_on_delay`, `auto_led_off_delay`).
 
 ## Printer Timelapse
 
-![Printer Timelapse tab of the BambuCam settings](https://raw.githubusercontent.com/Ajimaru/OctoPrint-BambuCam/a0c7b0587ea9013bdff9d4375c6358c654a0a1bb/assets/img/settings-timelapse.png)
+![Printer Timelapse tab of the BambuCam settings](https://raw.githubusercontent.com/Ajimaru/OctoPrint-BambuCam/4e542d19fb97cbef5ceee5648cf22610d70660be/assets/img/settings-timelapse.png)
 
 Names and format of copied SD-card timelapses (`prefix_job_name`, `download_suffix`,
 `transcode_to_mp4`, `sd_thumb_from_gcode`) and the automatic copy after a print
@@ -32,14 +32,14 @@ Names and format of copied SD-card timelapses (`prefix_job_name`, `download_suff
 
 ## Raw Files Render
 
-![Raw Files Render tab of the BambuCam settings](https://raw.githubusercontent.com/Ajimaru/OctoPrint-BambuCam/a0c7b0587ea9013bdff9d4375c6358c654a0a1bb/assets/img/settings-render.png)
+![Raw Files Render tab of the BambuCam settings](https://raw.githubusercontent.com/Ajimaru/OctoPrint-BambuCam/4e542d19fb97cbef5ceee5648cf22610d70660be/assets/img/settings-render.png)
 
 The settings of the render pipeline for raw `/ipcam` footage, listed under
 [Raw Files render pipeline](#raw-files-render-pipeline) below.
 
 ## Advanced
 
-![Advanced tab of the BambuCam settings](https://raw.githubusercontent.com/Ajimaru/OctoPrint-BambuCam/a0c7b0587ea9013bdff9d4375c6358c654a0a1bb/assets/img/settings-advanced.png)
+![Advanced tab of the BambuCam settings](https://raw.githubusercontent.com/Ajimaru/OctoPrint-BambuCam/4e542d19fb97cbef5ceee5648cf22610d70660be/assets/img/settings-advanced.png)
 
 Daemon supervision (`autorestart`, `max_restarts`, `restart_window`, `loghttp`), the ffmpeg
 and ffprobe used for rendering (`ffmpeg_path`, `ffprobe_path`, `ffmpeg_threads`, each with a
@@ -153,7 +153,7 @@ marked **↻** trigger a daemon restart when changed (they are members of
 > 1. **A copied file** → its real local copy time (the copy's mtime is stamped
 >    at copy time).
 > 2. **An uncopied file we recorded** → the real print-end time. On
->    `PrintStarted` the plugin snapshots the SD card; on `PrintDone` it waits
+>    `PrintStarted` (a minute later) the plugin snapshots the SD card; on `PrintDone` it waits
 >    for the printer to finish rendering (the A1 mini often renders *during*
 >    the print, stalling at ~98 %), finds the new/grown video, and stores
 >    `name → time` in `print_dates`. This works even with auto-sync off and

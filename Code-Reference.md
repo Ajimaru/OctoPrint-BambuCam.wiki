@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`a0c7b05`](https://github.com/Ajimaru/OctoPrint-BambuCam/commit/a0c7b0587ea9013bdff9d4375c6358c654a0a1bb)
+> Generated from the Python docstrings and JSDoc comments at commit [`4e542d1`](https://github.com/Ajimaru/OctoPrint-BambuCam/commit/4e542d19fb97cbef5ceee5648cf22610d70660be)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_bambucam`](#octoprint_bambucam) · [`octoprint_bambucam.auto_led`](#octoprint_bambucamauto_led) · [`octoprint_bambucam.autosync`](#octoprint_bambucamautosync) · [`octoprint_bambucam.bambu_connector`](#octoprint_bambucambambu_connector) · [`octoprint_bambucam.connector_led`](#octoprint_bambucamconnector_led) · [`octoprint_bambucam.daemon`](#octoprint_bambucamdaemon) · [`octoprint_bambucam.ffprobe`](#octoprint_bambucamffprobe) · [`octoprint_bambucam.ftp`](#octoprint_bambucamftp) · [`octoprint_bambucam.gcode_thumb`](#octoprint_bambucamgcode_thumb) · [`octoprint_bambucam.ipcam_ftp`](#octoprint_bambucamipcam_ftp) · [`octoprint_bambucam.ipcam_sync`](#octoprint_bambucamipcam_sync) · [`octoprint_bambucam.mqtt`](#octoprint_bambucammqtt) · [`octoprint_bambucam.paths`](#octoprint_bambucampaths) · [`octoprint_bambucam.raw_files_ops`](#octoprint_bambucamraw_files_ops) · [`octoprint_bambucam.raw_library`](#octoprint_bambucamraw_library) · [`octoprint_bambucam.render_paths`](#octoprint_bambucamrender_paths) · [`octoprint_bambucam.render_presets`](#octoprint_bambucamrender_presets) · [`octoprint_bambucam.render_queue`](#octoprint_bambucamrender_queue) · [`octoprint_bambucam.render_registry`](#octoprint_bambucamrender_registry) · [`octoprint_bambucam.render_worker`](#octoprint_bambucamrender_worker) · [`octoprint_bambucam.timelapse_ops`](#octoprint_bambucamtimelapse_ops) · [`octoprint_bambucam.transcode`](#octoprint_bambucamtranscode)
@@ -50,13 +50,21 @@ _No docstring._
 
 Fan a printer event out to the post-print pipelines.
 
-``AutoSyncMixin.on_event`` drives the render-gate flags and the serial
-post-print pipeline; ``on_ipcam_event`` snapshots the ``/ipcam``
-baseline at ``PrintStarted`` for pipeline stage 3; ``on_auto_led_event``
-switches the chamber light on/off around the job.
+``AutoSyncMixin.on_event`` drives the render-gate flags, lists the
+SD-card and ``/ipcam`` baselines after ``PrintStarted`` and runs the
+serial post-print pipeline; ``on_auto_led_event`` switches the chamber
+light on/off around the job.
 
 Called explicitly rather than through ``super()`` because the mixins
 each own the hook name; adding a consumer means adding a call here.
+
+The Bambu connector reports a resumed print as started again, and every
+event twice while a lost connection lingers. Unless the printer was idle
+in between, such a start is dropped: it would move the baselines past the
+footage recorded before the pause and forget that the light was switched
+by hand. While it asks for the print options, the connector may also
+report the end of the print before as the one of the new print; an end
+before anything was printed starts no pipeline.
 
 **`get_settings_defaults()`**
 
@@ -166,7 +174,7 @@ state is often unknown (``_led_state`` stays ``None`` until the monitor reports,
 and the connector read needs BambuConnector active), so a "restore" would
 silently degrade to "off" much of the time — worse than a predictable rule.
 
-A duplicate ``PrintStarted`` (observed on the A1 mini, see ``ipcam_sync``) just
+A duplicate ``PrintStarted`` (observed on the A1 mini) just
 re-arms the same on-timer, and setting the light to the state it already has is
 a no-op on the printer, so the whole path is idempotent.
 
@@ -662,8 +670,8 @@ and annotates each entry with its ring-buffer ``slot`` number.
 
 Auto-download a print's ``/ipcam`` chunks when it finishes (plan §3.2).
 
-When ``auto_download_ipcam`` is on, ``PrintStarted`` snapshots ``/ipcam`` as a
-baseline and ``PrintDone`` (after the ring-buffer delay) diffs it to find this
+When ``auto_download_ipcam`` is on, ``AutoSyncMixin`` has ``/ipcam`` listed as a
+baseline shortly after ``PrintStarted`` and ``PrintDone`` (after the ring-buffer delay) diffs it to find this
 print's new/grown chunks, then downloads them raw into
 ``raw/chunks/&lt;print-id&gt;/`` with an ``order.json`` (concat order + per-chunk
 ``included`` default). No concat/render happens here — the user triggers that in
@@ -680,21 +688,7 @@ gate/cancel patterns plus the render paths/library the plugin builds.
 Harvest a print's ``/ipcam`` chunks on completion.
 
 <details>
-<summary>Methods (4)</summary>
-
-**`on_ipcam_event(event, _payload) -> None`**
-
-Snapshot the ``/ipcam`` baseline when a print starts.
-
-Called from the plugin's ``on_event``. Only ``PRINT_STARTED`` is
-handled here: it records the ring-buffer baseline so ``PRINT_DONE`` can
-diff against it. The harvest itself no longer runs as its own delayed
-thread — it is **stage 3** of the serial post-print pipeline in
-``AutoSyncMixin`` (``_run_ipcam_harvest``), so it can never run
-concurrently with the SD-card copy (a second FTPS session yields
-``425``). A duplicate ``PRINT_STARTED`` (observed on the A1 mini) just
-re-snapshots the baseline, which is harmless since ``/ipcam`` barely
-changes in that window.
+<summary>Methods (3)</summary>
 
 **`handle_harvest_ipcam(_data=None) -> flask.Response`**
 
