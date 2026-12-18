@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`955e02c`](https://github.com/Ajimaru/OctoPrint-BambuCam/commit/955e02c51dcd508a59fe469170853716bc5dcf5b)
+> Generated from the Python docstrings and JSDoc comments at commit [`f360c26`](https://github.com/Ajimaru/OctoPrint-BambuCam/commit/f360c260e6b1c726e5271229fcd6bdf8c7f7256f)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_bambucam`](#octoprint_bambucam) · [`octoprint_bambucam.auto_led`](#octoprint_bambucamauto_led) · [`octoprint_bambucam.autosync`](#octoprint_bambucamautosync) · [`octoprint_bambucam.bambu_connector`](#octoprint_bambucambambu_connector) · [`octoprint_bambucam.connector_led`](#octoprint_bambucamconnector_led) · [`octoprint_bambucam.daemon`](#octoprint_bambucamdaemon) · [`octoprint_bambucam.ffprobe`](#octoprint_bambucamffprobe) · [`octoprint_bambucam.ftp`](#octoprint_bambucamftp) · [`octoprint_bambucam.gcode_thumb`](#octoprint_bambucamgcode_thumb) · [`octoprint_bambucam.ipcam_ftp`](#octoprint_bambucamipcam_ftp) · [`octoprint_bambucam.ipcam_sync`](#octoprint_bambucamipcam_sync) · [`octoprint_bambucam.mqtt`](#octoprint_bambucammqtt) · [`octoprint_bambucam.paths`](#octoprint_bambucampaths) · [`octoprint_bambucam.raw_files_ops`](#octoprint_bambucamraw_files_ops) · [`octoprint_bambucam.raw_library`](#octoprint_bambucamraw_library) · [`octoprint_bambucam.render_paths`](#octoprint_bambucamrender_paths) · [`octoprint_bambucam.render_presets`](#octoprint_bambucamrender_presets) · [`octoprint_bambucam.render_queue`](#octoprint_bambucamrender_queue) · [`octoprint_bambucam.render_registry`](#octoprint_bambucamrender_registry) · [`octoprint_bambucam.render_worker`](#octoprint_bambucamrender_worker) · [`octoprint_bambucam.timelapse_ops`](#octoprint_bambucamtimelapse_ops) · [`octoprint_bambucam.transcode`](#octoprint_bambucamtranscode)
@@ -121,7 +121,7 @@ _No docstring._
 
 _No docstring._
 
-**`on_api_command(command, data) -> Optional[flask.Response]`**
+**`on_api_command(command, data) -> flask.Response | None`**
 
 _No docstring._
 
@@ -323,7 +323,7 @@ Returns ``True`` on success, ``False`` when the connector path is
 unavailable (so the caller can fall back to the standalone client). Never
 raises.
 
-**`current_state(printer, logger=None) -> Optional[bool]`**
+**`current_state(printer, logger=None) -> bool | None`**
 
 Return the real light state from BambuConnector, or ``None``.
 
@@ -465,7 +465,7 @@ ffprobe is unconfigured, the file is missing, or ffprobe fails.
 <details>
 <summary>Functions (1)</summary>
 
-**`fallback_ffprobe_path(ffmpeg_path: Optional[str]) -> Optional[str]`**
+**`fallback_ffprobe_path(ffmpeg_path: str | None) -> str | None`**
 
 Guess the ffprobe path sitting next to ``ffmpeg_path``.
 
@@ -507,11 +507,11 @@ reuse (vsftpd requires it).
 <details>
 <summary>Methods (3)</summary>
 
-_property_ **`sock() -> Optional[socket.socket]`**
+_property_ **`sock() -> socket.socket | None`**
 
 The control socket (typeshed types this as a plain attribute).
 
-**`sock(value: Optional[socket.socket]) -> None`**
+**`sock(value: socket.socket | None) -> None`**
 
 Wrap the control socket in TLS immediately (implicit FTPS).
 
@@ -550,11 +550,11 @@ Tries ``MLSD`` (size + modify time) first, falls back to ``NLST`` +
 error. Filters to :data:`VIDEO_EXTENSIONS`. Lists ``LIST_DIR`` so
 subclasses (``BambuIpcamFtp``) can point at another folder.
 
-**`remote_size(name: str) -> Optional[int]`**
+**`remote_size(name: str) -> int | None`**
 
 Return ``ftp.size(name)`` for the disk-space pre-check / progress.
 
-**`download(name: str, dest_path: str, *, progress_cb: Optional[Callable[[int, Optional[int]], None]]=None) -> int`**
+**`download(name: str, dest_path: str, *, progress_cb: Callable[[int, int | None], None] | None=None) -> int`**
 
 Stream ``RETR &lt;name&gt;`` to ``dest_path`` atomically; return bytes.
 
@@ -575,7 +575,7 @@ Rejects unsafe names first. Raises on FTP error so the caller can
 classify/report. The caller (not this method) enforces the §5.9 guards
 (print-active, confirmation, copy-verified-before-delete).
 
-**`fetch_thumbnail(name: str) -> Optional[bytes]`**
+**`fetch_thumbnail(name: str) -> bytes | None`**
 
 Return the JPEG preview bytes for video ``name``, or ``None``.
 
@@ -600,7 +600,7 @@ converts it to the ``.thumb.jpg`` OctoPrint's Timelapse list expects.
 <details>
 <summary>Functions (3)</summary>
 
-**`gcode_thumb_source(plugin_data_folder: str, gcode_name: str) -> Optional[str]`**
+**`gcode_thumb_source(plugin_data_folder: str, gcode_name: str) -> str | None`**
 
 Path to a print job's gcode preview PNG by exact file name, or ``None``.
 
@@ -611,7 +611,7 @@ sub-directory under Bambu Connector's ``thumbs``. Returns the
 connector thumbs directory. Used by the SD-timelapse path, which knows the
 real gcode name from the PrintDone payload.
 
-**`gcode_thumb_source_by_stem(plugin_data_folder: str, stem: str) -> Optional[str]`**
+**`gcode_thumb_source_by_stem(plugin_data_folder: str, stem: str) -> str | None`**
 
 Path to a gcode preview PNG matched by a print-id **stem**, or ``None``.
 
@@ -794,7 +794,7 @@ first report arrives).
 <details>
 <summary>Methods (4)</summary>
 
-**`current_state() -> Optional[bool]`**
+**`current_state() -> bool | None`**
 
 Return the last known chamber-light state, or ``None`` if unknown.
 
@@ -981,7 +981,7 @@ group so :meth:`groups` is cheap.
 
 Return the cached groups as a list sorted newest-first.
 
-**`get(print_id: str) -> Optional[dict]`**
+**`get(print_id: str) -> dict | None`**
 
 Return one cached group dict, or ``None`` if unknown.
 
@@ -989,7 +989,7 @@ Return one cached group dict, or ``None`` if unknown.
 
 Drop a group from the cache (after a discard/cleanup).
 
-**`refresh(print_id: str) -> Optional[dict]`**
+**`refresh(print_id: str) -> dict | None`**
 
 Re-scan a single group in place (e.g. after a render marked it).
 
@@ -1054,26 +1054,26 @@ Path to the persisted render-job registry file.
 
 Create all render directories (idempotent).
 
-**`group_dir(print_id: str) -> Optional[str]`**
+**`group_dir(print_id: str) -> str | None`**
 
 Absolute, contained ``raw/chunks/&lt;print-id&gt;/`` path, or ``None``.
 
 Returns ``None`` when ``print_id`` is not a valid print-id or escapes
 the raw-chunks base.
 
-**`order_file(print_id: str) -> Optional[str]`**
+**`order_file(print_id: str) -> str | None`**
 
 ``order.json`` path for a group, or ``None`` when contained fails.
 
-**`rendered_marker(print_id: str) -> Optional[str]`**
+**`rendered_marker(print_id: str) -> str | None`**
 
 ``rendered.json`` marker path for a group, or ``None``.
 
-**`thumb_file(print_id: str) -> Optional[str]`**
+**`thumb_file(print_id: str) -> str | None`**
 
 Contained ``thumbs/&lt;print-id&gt;.jpg`` path, or ``None``.
 
-**`chunk_path(print_id: str, chunk_name: str) -> Optional[str]`**
+**`chunk_path(print_id: str, chunk_name: str) -> str | None`**
 
 Contained path to a chunk file inside a group, or ``None``.
 
@@ -1088,7 +1088,7 @@ point ffmpeg outside the group.
 <details>
 <summary>Functions (4)</summary>
 
-**`build_print_id(when: str, gcode_name: Optional[str]) -> str`**
+**`build_print_id(when: str, gcode_name: str | None) -> str`**
 
 Build a ``&lt;YYYY-MM-DD_HHMM&gt;__&lt;gcode-stem&gt;`` print-id (plan §Opt. 5).
 
@@ -1109,7 +1109,7 @@ slash, ``..`` or any character outside the print-id grammar is rejected.
 
 True when ``dest`` resolves inside ``basefolder`` (realpath check).
 
-**`collision_safe(basefolder: str, stem: str, ext: str) -> Optional[str]`**
+**`collision_safe(basefolder: str, stem: str, ext: str) -> str | None`**
 
 Return a non-clobbering filename, appending ``-N`` (cap reused).
 
@@ -1133,7 +1133,7 @@ even, aspect preserved).
 <details>
 <summary>Functions (3)</summary>
 
-**`get_preset(name: Optional[str]) -> dict`**
+**`get_preset(name: str | None) -> dict`**
 
 Return the preset dict for ``name``, falling back to the default.
 
@@ -1259,7 +1259,7 @@ Load ``jobs.json`` into memory (missing/corrupt → empty).
 
 Insert a job (keyed by ``jobid``) and persist.
 
-**`update(jobid: str, **fields) -> Optional[dict]`**
+**`update(jobid: str, **fields) -> dict | None`**
 
 Merge ``fields`` into a job and persist; return the job or None.
 
@@ -1267,7 +1267,7 @@ Merge ``fields`` into a job and persist; return the job or None.
 
 Drop a job and persist.
 
-**`get(jobid: str) -> Optional[dict]`**
+**`get(jobid: str) -> dict | None`**
 
 Return a copy of one job by id, or ``None`` if unknown.
 
@@ -1275,7 +1275,7 @@ Return a copy of one job by id, or ``None`` if unknown.
 
 Return copies of every job (insertion order).
 
-**`active_for_group(print_id: str) -> Optional[dict]`**
+**`active_for_group(print_id: str) -> dict | None`**
 
 Return an active (queued/running) job for a group, if any.
 
@@ -1440,7 +1440,7 @@ Report ffmpeg availability for the settings indicator.
 (a stale/typo'd path is configured-but-not-executable). ``path`` is the
 configured path (or ``""``) so the UI can show it.
 
-**`transcode(avi_path: str, mp4_path: str, *, progress_cb: Optional[Callable[[int], None]]=None) -> None`**
+**`transcode(avi_path: str, mp4_path: str, *, progress_cb: Callable[[int], None] | None=None) -> None`**
 
 Re-encode ``avi_path`` → ``mp4_path`` (H.264), atomically.
 
