@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`ec78f73`](https://github.com/Ajimaru/OctoPrint-BambuCam/commit/ec78f73495e1d28e7d9676a8a48f9e5cc6a4bab6)
+> Generated from the Python docstrings and JSDoc comments at commit [`52fd294`](https://github.com/Ajimaru/OctoPrint-BambuCam/commit/52fd2942feff598c147aff9948c59794f51463ac)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_bambucam`](#octoprint_bambucam) · [`octoprint_bambucam.auto_led`](#octoprint_bambucamauto_led) · [`octoprint_bambucam.autosync`](#octoprint_bambucamautosync) · [`octoprint_bambucam.bambu_connector`](#octoprint_bambucambambu_connector) · [`octoprint_bambucam.connector_led`](#octoprint_bambucamconnector_led) · [`octoprint_bambucam.daemon`](#octoprint_bambucamdaemon) · [`octoprint_bambucam.ffprobe`](#octoprint_bambucamffprobe) · [`octoprint_bambucam.ftp`](#octoprint_bambucamftp) · [`octoprint_bambucam.gcode_thumb`](#octoprint_bambucamgcode_thumb) · [`octoprint_bambucam.ipcam_ftp`](#octoprint_bambucamipcam_ftp) · [`octoprint_bambucam.ipcam_sync`](#octoprint_bambucamipcam_sync) · [`octoprint_bambucam.mqtt`](#octoprint_bambucammqtt) · [`octoprint_bambucam.paths`](#octoprint_bambucampaths) · [`octoprint_bambucam.raw_files_ops`](#octoprint_bambucamraw_files_ops) · [`octoprint_bambucam.raw_library`](#octoprint_bambucamraw_library) · [`octoprint_bambucam.render_paths`](#octoprint_bambucamrender_paths) · [`octoprint_bambucam.render_presets`](#octoprint_bambucamrender_presets) · [`octoprint_bambucam.render_queue`](#octoprint_bambucamrender_queue) · [`octoprint_bambucam.render_registry`](#octoprint_bambucamrender_registry) · [`octoprint_bambucam.render_worker`](#octoprint_bambucamrender_worker) · [`octoprint_bambucam.timelapse_ops`](#octoprint_bambucamtimelapse_ops) · [`octoprint_bambucam.transcode`](#octoprint_bambucamtranscode)
@@ -36,15 +36,17 @@ correct values here; ``reportIncompatibleMethodOverride`` is disabled in
 
 **`initialize()`**
 
-_No docstring._
+Create the webcamd manager with its state callback and HTTP logger.
 
 **`on_after_startup()`**
 
-_No docstring._
+Start the render pipeline and, if enabled and configured, the webcamd daemon.
+
+Render pipeline failures are logged and never block the daemon start.
 
 **`on_shutdown()`**
 
-_No docstring._
+Stop the render pipeline, LED monitor and timers, then the webcamd daemon.
 
 **`on_event(event, payload) -> None`**
 
@@ -68,15 +70,15 @@ before anything was printed starts no pipeline.
 
 **`get_settings_defaults()`**
 
-_No docstring._
+Return the default plugin settings.
 
 **`get_settings_restricted_paths()`**
 
-_No docstring._
+Restrict the printer access code to admins.
 
 **`get_settings_version()`**
 
-_No docstring._
+Return the current settings schema version.
 
 **`on_settings_migrate(target, current)`**
 
@@ -87,43 +89,56 @@ settings version — which is every install carrying the dead keys.
 
 **`on_settings_save(data)`**
 
-_No docstring._
+Save the settings and restart or stop webcamd when daemon settings changed.
+
+**Returns:** The settings diff returned by OctoPrint's ``SettingsPlugin``.
 
 **`is_template_autoescaped() -> bool`**
 
-_No docstring._
+Enable autoescaping for the plugin's templates.
 
 **`get_template_configs()`**
 
-_No docstring._
+Register the plugin's templates.
 
 **`get_assets()`**
 
-_No docstring._
+Return the plugin's JavaScript and CSS assets.
 
 **`get_webcam_configurations()`**
 
-_No docstring._
+Describe the BambuCam webcam (stream and snapshot URLs) for OctoPrint.
 
 **`take_webcam_snapshot(webcamName)`**
 
-_No docstring._
+Yield a JPEG snapshot fetched from the local webcamd daemon.
+
+**Parameters**
+
+- `webcamName`: Name of the requested webcam (only one is provided).
+
+**Raises**
+
+- `WebcamNotAbleToTakeSnapshotException`: The daemon is not running or the snapshot URL is not a local HTTP URL.
 
 **`get_api_commands() -> dict`**
 
-_No docstring._
+Return the simple API commands and their required parameters.
 
 **`is_api_protected() -> bool`**
 
-_No docstring._
+Restrict the simple API to logged-in users.
 
 **`on_api_get(request) -> flask.Response`**
 
-_No docstring._
+Serve thumbnails or the daemon status; requires the settings permission.
+
+Query parameters ``raw_thumb`` and ``thumb`` return a thumbnail image;
+without them the current status is returned as JSON.
 
 **`on_api_command(command, data) -> flask.Response | None`**
 
-_No docstring._
+Dispatch a simple API command, checking non-admin commands first.
 
 **`get_update_information()`**
 
