@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`f360c26`](https://github.com/Ajimaru/OctoPrint-BambuCam/commit/f360c260e6b1c726e5271229fcd6bdf8c7f7256f)
+> Generated from the Python docstrings and JSDoc comments at commit [`ec78f73`](https://github.com/Ajimaru/OctoPrint-BambuCam/commit/ec78f73495e1d28e7d9676a8a48f9e5cc6a4bab6)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_bambucam`](#octoprint_bambucam) · [`octoprint_bambucam.auto_led`](#octoprint_bambucamauto_led) · [`octoprint_bambucam.autosync`](#octoprint_bambucamautosync) · [`octoprint_bambucam.bambu_connector`](#octoprint_bambucambambu_connector) · [`octoprint_bambucam.connector_led`](#octoprint_bambucamconnector_led) · [`octoprint_bambucam.daemon`](#octoprint_bambucamdaemon) · [`octoprint_bambucam.ffprobe`](#octoprint_bambucamffprobe) · [`octoprint_bambucam.ftp`](#octoprint_bambucamftp) · [`octoprint_bambucam.gcode_thumb`](#octoprint_bambucamgcode_thumb) · [`octoprint_bambucam.ipcam_ftp`](#octoprint_bambucamipcam_ftp) · [`octoprint_bambucam.ipcam_sync`](#octoprint_bambucamipcam_sync) · [`octoprint_bambucam.mqtt`](#octoprint_bambucammqtt) · [`octoprint_bambucam.paths`](#octoprint_bambucampaths) · [`octoprint_bambucam.raw_files_ops`](#octoprint_bambucamraw_files_ops) · [`octoprint_bambucam.raw_library`](#octoprint_bambucamraw_library) · [`octoprint_bambucam.render_paths`](#octoprint_bambucamrender_paths) · [`octoprint_bambucam.render_presets`](#octoprint_bambucamrender_presets) · [`octoprint_bambucam.render_queue`](#octoprint_bambucamrender_queue) · [`octoprint_bambucam.render_registry`](#octoprint_bambucamrender_registry) · [`octoprint_bambucam.render_worker`](#octoprint_bambucamrender_worker) · [`octoprint_bambucam.timelapse_ops`](#octoprint_bambucamtimelapse_ops) · [`octoprint_bambucam.transcode`](#octoprint_bambucamtranscode)
@@ -670,15 +670,14 @@ and annotates each entry with its ring-buffer ``slot`` number.
 
 Auto-download a print's ``/ipcam`` chunks when it finishes (plan §3.2).
 
-When ``auto_download_ipcam`` is on, ``AutoSyncMixin`` has ``/ipcam`` listed as a
-baseline shortly after ``PrintStarted`` and ``PrintDone`` (after the ring-buffer delay) diffs it to find this
-print's new/grown chunks, then downloads them raw into
-``raw/chunks/&lt;print-id&gt;/`` with an ``order.json`` (concat order + per-chunk
-``included`` default). No concat/render happens here — the user triggers that in
-the Raw Files tab, or ``auto_render_new_groups`` queues it automatically after
-a complete download. A partial/failed download leaves the group ``incomplete``
-and pushes a toast so the user can re-harvest inside the ~24 h ring-buffer
-window.
+When ``auto_download_ipcam`` is on, ``AutoSyncMixin`` has ``/ipcam`` listed as a baseline
+shortly after ``PrintStarted`` and ``PrintDone`` (after the ring-buffer delay) diffs it to
+find this print's new/grown chunks, then downloads them raw into
+``raw/chunks/&lt;print-id&gt;/`` with an ``order.json`` (concat order + per-chunk ``included``
+default). No concat/render happens here — the user triggers that in the Raw Files tab, or
+``auto_render_new_groups`` queues it automatically after a complete download. A
+partial/failed download leaves the group ``incomplete`` and pushes a toast so the user can
+re-harvest inside the ~24 h ring-buffer window.
 
 ``IpcamSyncMixin`` is mixed into ``BambucamPlugin`` and reuses the autosync
 gate/cancel patterns plus the render paths/library the plugin builds.
