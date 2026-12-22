@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`3f54c2b`](https://github.com/Ajimaru/OctoPrint-BambuCam/commit/3f54c2b57276d00beef3b77d50a8ac092a6bf02b)
+> Generated from the Python docstrings and JSDoc comments at commit [`d5f5be6`](https://github.com/Ajimaru/OctoPrint-BambuCam/commit/d5f5be698f3e78da757656c879b2565c39782da4)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_bambucam`](#octoprint_bambucam) · [`octoprint_bambucam.auto_led`](#octoprint_bambucamauto_led) · [`octoprint_bambucam.autosync`](#octoprint_bambucamautosync) · [`octoprint_bambucam.bambu_connector`](#octoprint_bambucambambu_connector) · [`octoprint_bambucam.connector_led`](#octoprint_bambucamconnector_led) · [`octoprint_bambucam.daemon`](#octoprint_bambucamdaemon) · [`octoprint_bambucam.ffprobe`](#octoprint_bambucamffprobe) · [`octoprint_bambucam.ftp`](#octoprint_bambucamftp) · [`octoprint_bambucam.gcode_thumb`](#octoprint_bambucamgcode_thumb) · [`octoprint_bambucam.ipcam_ftp`](#octoprint_bambucamipcam_ftp) · [`octoprint_bambucam.ipcam_sync`](#octoprint_bambucamipcam_sync) · [`octoprint_bambucam.mqtt`](#octoprint_bambucammqtt) · [`octoprint_bambucam.paths`](#octoprint_bambucampaths) · [`octoprint_bambucam.raw_files_ops`](#octoprint_bambucamraw_files_ops) · [`octoprint_bambucam.raw_library`](#octoprint_bambucamraw_library) · [`octoprint_bambucam.render_paths`](#octoprint_bambucamrender_paths) · [`octoprint_bambucam.render_presets`](#octoprint_bambucamrender_presets) · [`octoprint_bambucam.render_queue`](#octoprint_bambucamrender_queue) · [`octoprint_bambucam.render_registry`](#octoprint_bambucamrender_registry) · [`octoprint_bambucam.render_worker`](#octoprint_bambucamrender_worker) · [`octoprint_bambucam.timelapse_ops`](#octoprint_bambucamtimelapse_ops) · [`octoprint_bambucam.transcode`](#octoprint_bambucamtranscode)
@@ -1134,13 +1134,12 @@ OctoPrint's timelapse folder under a unique name.
 
 ### `octoprint_bambucam.render_presets`
 
-Render presets (scale/speed/crf/x264-preset) for the encode step.
+Render presets (height/speed/crf) for the encode step.
 
-The four presets are fixed by the plan (§Opt. 9): three downscaling speed
-profiles plus an ``original`` archive profile that keeps the full ``/ipcam``
-resolution. ``speed`` is a playback multiplier (``N×``) realized as
-``setpts=(1/N)*PTS``; ``scale`` is the target width with ``-2`` height (kept
-even, aspect preserved).
+Three viewing profiles plus an ``original`` archive profile. ``height`` is the
+largest picture height, ``None`` keeps the recorded size; a smaller recording is
+never enlarged. ``speed`` is a whole playback multiplier (``N×``): only every Nth
+recorded picture is used, which keeps the recording's frame rate.
 
 #### Functions
 
@@ -1159,8 +1158,7 @@ Return the preset keys in display order.
 
 Build the ffmpeg ``-vf`` filter string for a preset.
 
-Combines the speed (``setpts``) and downscale (``scale``) filters. The
-speed factor is ``1/N`` so a ``5×`` preset plays five times faster.
+Surplus pictures are dropped first, so only those in the clip are scaled.
 
 </details>
 
@@ -1346,7 +1344,7 @@ FFmpeg concat + render worker producing the final timelapse ``.mp4``.
 
 A render job runs in two ffmpeg steps (plan §3.4): a lossless concat of the
 selected chunks (``-c copy`` — every MJPEG frame is a keyframe) followed by an
-H.264 re-encode with the chosen preset's scale/speed/crf. The output is written
+H.264 re-encode with the chosen preset's height/speed/crf. The output is written
 to a ``work/`` temp and atomically moved into OctoPrint's timelapse folder, then
 ``MovieDone`` is fired so the native tab refreshes. On success the raw chunk
 group is kept and stamped with a ``rendered.json`` marker so the Raw Files tab
@@ -1507,11 +1505,33 @@ Knockout view model bound to the BambuCam settings dialog and webcam tab.
 - `parameters` (Array): OctoPrint-injected dependencies: `[settingsViewModel, loginStateViewModel, printerStateViewModel]`.
 
 <details>
-<summary>Members (91)</summary>
+<summary>Members (93)</summary>
 
-**`_presetLabel(value)`**
+**`presetLabel(preset)`**
 
-Human label for a preset key, falling back to the key itself.
+Name of a render preset, as in the settings.
+
+**Parameters**
+
+- `preset` (string): Preset key.
+
+**Returns (string):** Translated name; an unknown key itself.
+
+**`_defaultPreset()`**
+
+The preset chosen in the settings, preselected for every group.
+
+**Returns (string):** Preset key; the first preset when the setting is unknown.
+
+**`phaseLabel(phase)`**
+
+Name of a render job's phase.
+
+**Parameters**
+
+- `phase` (string): `queued`, `concat` or `render`.
+
+**Returns (string):** Translated name.
 
 **`showSub(which)`**
 
