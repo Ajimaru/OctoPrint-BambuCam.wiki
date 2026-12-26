@@ -1,12 +1,12 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`d5f5be6`](https://github.com/Ajimaru/OctoPrint-BambuCam/commit/d5f5be698f3e78da757656c879b2565c39782da4)
+> Generated from the Python docstrings and JSDoc comments at commit [`5618465`](https://github.com/Ajimaru/OctoPrint-BambuCam/commit/5618465671b13fc0fc8c9effb86c79ad0b8b042d)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_bambucam`](#octoprint_bambucam) · [`octoprint_bambucam.auto_led`](#octoprint_bambucamauto_led) · [`octoprint_bambucam.autosync`](#octoprint_bambucamautosync) · [`octoprint_bambucam.bambu_connector`](#octoprint_bambucambambu_connector) · [`octoprint_bambucam.connector_led`](#octoprint_bambucamconnector_led) · [`octoprint_bambucam.daemon`](#octoprint_bambucamdaemon) · [`octoprint_bambucam.ffprobe`](#octoprint_bambucamffprobe) · [`octoprint_bambucam.ftp`](#octoprint_bambucamftp) · [`octoprint_bambucam.gcode_thumb`](#octoprint_bambucamgcode_thumb) · [`octoprint_bambucam.ipcam_ftp`](#octoprint_bambucamipcam_ftp) · [`octoprint_bambucam.ipcam_sync`](#octoprint_bambucamipcam_sync) · [`octoprint_bambucam.mqtt`](#octoprint_bambucammqtt) · [`octoprint_bambucam.paths`](#octoprint_bambucampaths) · [`octoprint_bambucam.raw_files_ops`](#octoprint_bambucamraw_files_ops) · [`octoprint_bambucam.raw_library`](#octoprint_bambucamraw_library) · [`octoprint_bambucam.render_paths`](#octoprint_bambucamrender_paths) · [`octoprint_bambucam.render_presets`](#octoprint_bambucamrender_presets) · [`octoprint_bambucam.render_queue`](#octoprint_bambucamrender_queue) · [`octoprint_bambucam.render_registry`](#octoprint_bambucamrender_registry) · [`octoprint_bambucam.render_worker`](#octoprint_bambucamrender_worker) · [`octoprint_bambucam.timelapse_ops`](#octoprint_bambucamtimelapse_ops) · [`octoprint_bambucam.transcode`](#octoprint_bambucamtranscode)
 
-**JavaScript:** [`octoprint_bambucam/static/js/BambuCam.js`](#octoprint_bambucamstaticjsbambucamjs)
+**JavaScript:** [`octoprint_bambucam/static/js/BambuCam.js`](#octoprint_bambucamstaticjsbambucamjs) · [`octoprint_bambucam/static/js/settings_help.js`](#octoprint_bambucamstaticjssettings_helpjs)
 
 ## Python
 
@@ -32,7 +32,7 @@ correct values here; ``reportIncompatibleMethodOverride`` is disabled in
 ``pyrightconfig.json`` so those accurate overrides do not get flagged.
 
 <details>
-<summary>Methods (21)</summary>
+<summary>Methods (22)</summary>
 
 **`initialize()`**
 
@@ -92,6 +92,10 @@ settings version — which is every install carrying the dead keys.
 Save the settings and restart or stop webcamd when daemon settings changed.
 
 **Returns:** The settings diff returned by OctoPrint's ``SettingsPlugin``.
+
+**`get_template_vars()`**
+
+Expose the plugin version to the settings header.
 
 **`is_template_autoescaped() -> bool`**
 
@@ -1505,7 +1509,7 @@ Knockout view model bound to the BambuCam settings dialog and webcam tab.
 - `parameters` (Array): OctoPrint-injected dependencies: `[settingsViewModel, loginStateViewModel, printerStateViewModel]`.
 
 <details>
-<summary>Members (93)</summary>
+<summary>Members (92)</summary>
 
 **`presetLabel(preset)`**
 
@@ -2194,17 +2198,44 @@ deferred Timelapse refresh is flushed and the raw library rescanned.
 Fetch the current pipeline status once (tab open / after reload) so
 the UI reflects an in-flight copy/harvest even if we missed its push.
 
-**`_positionHelpTooltip(icon, pointerX)`**
+</details>
 
-Position a "?" help tooltip centered above the mouse pointer (or the
-icon itself on keyboard focus), clamped to the viewport so it can never
-be clipped by the settings dialog. Flips below the icon when there is
-no room above. The bubble uses position: fixed, so all coordinates are
-viewport-relative.
+### `octoprint_bambucam/static/js/settings_help.js`
+
+"?" help icons in the settings. This file and css/settings_help.css are the same in
+all of Ajimaru's plugins except for the prefix, which keeps plugins with different
+versions of it from getting in each other's way. The icons come from the help()
+macro at the top of the settings template.
+
+<details>
+<summary>Members (4)</summary>
+
+**`getBubble()`**
+
+Return the bubble that shows the help text, creating it on first use. It sits in
+the body, so neither the dialog's scroll area nor a dimmed section affects it.
+
+**Returns (HTMLElement):** The bubble.
+
+**`placeBubble(icon)`**
+
+Place the bubble above an icon, or below it without enough room above, and keep it
+inside the window.
 
 **Parameters**
 
-- `icon` (HTMLElement): The hovered/focused `.bambucam_help` span.
-- `pointerX` (number|null): clientX of the mouse, null for focus.
+- `icon` (HTMLElement): The icon whose help is shown.
+
+**`hideHelp()`**
+
+Hide the bubble.
+
+**`showHelp(icon)`**
+
+Show the help text of an icon.
+
+**Parameters**
+
+- `icon` (HTMLElement): The hovered, focused or tapped icon.
 
 </details>
